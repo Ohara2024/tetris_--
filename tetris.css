@@ -1,0 +1,208 @@
+#app {
+  display: flex;
+  position: relative;
+  width:100%;
+  height:100%;
+  background-color:#C0DEED;
+  background: url(https://abs.twimg.com/images/themes/theme1/bg.png) center top repeat-x;
+  padding-top:100px;
+  padding-bottom:10px;
+    width: 100%;
+    animation: kumo-animation 10s linear infinite;
+    -ms-animation: kumo-animation 10s linear infinite;
+    -moz-animation: kuo-animation 10s linear infinite;
+    -webkit-animation: kumo-animation 10s linear infinite;
+}
+@keyframes kumo-animation {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 100% 0;
+  };
+}
+
+@-webkit-keyframes kumo-animation {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 100% 0;
+  };
+}
+
+@-ms-keyframes kumo-animation {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 100% 0;
+  };
+}
+
+@-moz-keyframes kumo-animation {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 100% 0;
+  };
+}
+#app > *:first-child {
+  margin-right: 20px;
+  margin-left: 20px;
+}
+/* テトリス内の背景 */
+.board {
+  padding: 30px;
+  background: #CCCCCC;
+  position: relative;
+}
+
+/* テトリスのブロック背景 */
+.block {
+  width: 30px;
+  height: 30px;
+  background: #FFFFFF;
+  border: 0.1px solid rgba(0, 0, 0, 0.2);
+}
+
+.block-i {
+  background: #00395f;
+}
+.block-o {
+  background: #ff0000;
+}
+.block-t {
+  background: #d874ff;
+}
+.block-j {
+  background: #3ae8ff;
+}
+.block-l {
+  background: #ff8419;
+}
+.block-s {
+  background: #00ff80;
+}
+.block-z {
+  background: #ff01dd;
+}
+/* 1)新たなブロックを追加してみよう */
+.block-u {
+  background: #fbff01;
+}
+/* next stock */
+.block-disp {
+  padding: 15px;
+  background: #CCCCCC;
+}
+.block-disp > h2 {
+  color: #000000;
+  font-size: 12px;
+}
+.block-disp .block {
+  width: 20px;
+  height: 20px;
+}
+
+.gameover {
+  display: block;
+  position: absolute;
+  top: calc(50% - 50px);
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  padding: 20px 0;
+  color: #8ba0ff;
+  background: #222;
+  opacity: 0.9;
+}
+/* score level */
+.num-disp {
+  padding: 10px;
+  background: #CCCCCC;
+}
+.num-disp > h2 {
+  color: #000000;
+  font-size: 12px;
+}
+.num-disp > p {
+  background: #FFFFFF;
+  padding: 7px;
+  color: #000000;
+}
+
+/* スタートボタンの色を変えてみよう */
+/* 「background: 」の右側の 「#」にカーソルを重ねると… */
+.start {
+  display: block;
+  width: 100%;
+  padding: 20px;
+  border: none;
+  outline: none;
+  background: #13219c;
+  color: white;
+  font-size: 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.start:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+ body {
+  background: #C0DEED;
+  /* background: #eec4e5;  */
+} 
+
+.description {
+  color: #000000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #FFFFFF;
+  z-index: 100;
+  padding: 50px;
+}
+.description > h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+.description > h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+.description > ul {
+  margin-left: 30px;
+  margin-bottom: 40px;
+}
+.description > ul > li {
+  line-height: 30px;
+}
+
+a {
+  cursor: pointer;
+  color: #3366CC;
+  font-size: 16px;
+  text-decoration: underline;
+}
+
+.description-enter-active,
+.description-leave-active {
+  transition: all 0.6s;
+}
+
+.description-enter,
+.description-leave-to {
+  opacity: 0;
+}
