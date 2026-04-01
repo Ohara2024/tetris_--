@@ -2,82 +2,163 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8">
-    <title>テトリス</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modern Tetris</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="tetris.css" rel="stylesheet">
   </head>
   <body>
     <div id="app">
-        <div class="board">
-          <table>
-            <tr v-for="(b, i) in display" :key="i">
-              <td 
-                  v-for="(c, j) in b" 
-                  :key="j" 
-                  class="block" 
-                  :class="c | blockClass"
-                  />
-            </tr>
-          </table>
-          <div class="gameover" v-if="gameover">
-            <span>GAME OVER</span>
+      <div class="shell">
+        <section class="hero-card">
+          <p class="eyebrow">Arcade Refresh</p>
+          <h1>Modern Tetris</h1>
+          <p class="hero-copy">
+            ミニマルな盤面と鮮やかなネオン配色で、クラシックなテトリスを
+            今っぽい見た目にリデザインしました。
+          </p>
+          <div class="hero-actions">
+            <button :disabled="started" @click="start" class="start">ゲームスタート</button>
+            <button class="ghost-button" @click="description=true">遊び方を見る</button>
           </div>
-        </div>
-        <div>
-          <div class="block-disp">
-            <h2>次のブロック</h2>
-            <table>
-              <tr v-for="(b, i) in nextBlock" :key="i">
-                <td v-for="(c, j) in b" :key="j" class="block" :class="c | blockClass"></td>
-              </tr>
-            </table>
-          </div>
-          <br>
-          <div class="block-disp">
-            <h2>ストック</h2>
-            <table>
-              <tr v-for="(b, i) in stockBlock" :key="i">
-                <td v-for="(c, j) in b" :key="j" class="block" :class="c | blockClass"></td>
-              </tr>
-            </table>
-          </div>
-          <br>
-          <div class="num-disp">
-            <h2>スコア</h2>
-            <p>{{score}}</p>
-          </div>
-          <br>
-          <div class="num-disp">
-            <h2>スピード</h2>
-            <p>{{speed}}</p>
-          </div>
-          <br>
-          <button :disabled="started" @click="start" class="start">スタート</button>
-          <br>
-          <a class="description-link" @click="description=true">あそびかた</a>
-        </div>
-        <transition name="description">
-          <div class="description" v-if="description">
-            <h2>あそびかたについて</h2>
-            <h3>キー操作</h3>
-            <ul>
-              <li>← : 左移動</li>
-              <li>→ : 右移動</li>
-              <li>↓ : ソフトドロップ</li>
-              <li>↑ : ハードドロップ</li>
-              <li>Space : 回転</li>
-              <li>Shift : ストック</li>
-            </ul>
-            <h3>スコア</h3>
-            <ul>
-              <li>1ライン : 10</li>
-              <li>2ライン : 80</li>
-              <li>3ライン : 270</li>
-              <li>4ライン : 640</li>
-            </ul>
-            <a @click="description=false">閉じる</a>
-          </div>
-        </transition>
+        </section>
+
+        <main class="game-layout">
+          <section class="board-card">
+            <div class="card-head">
+              <div>
+                <p class="card-label">Play Field</p>
+                <h2>メインボード</h2>
+              </div>
+              <div class="live-pill" :class="{ active: started && !gameover }">
+                {{ gameover ? 'GAME OVER' : (started ? 'PLAYING' : 'READY') }}
+              </div>
+            </div>
+
+            <div class="board-frame">
+              <div class="board-grid">
+                <table>
+                  <tr v-for="(b, i) in display" :key="i">
+                    <td
+                      v-for="(c, j) in b"
+                      :key="j"
+                      class="block"
+                      :class="c | blockClass"
+                    ></td>
+                  </tr>
+                </table>
+                <div class="gameover" v-if="gameover">
+                  <span>GAME OVER</span>
+                  <small>もう一度スタートして再挑戦</small>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="sidebar">
+            <section class="info-card mini-grid">
+              <div class="stat-card">
+                <span class="stat-label">SCORE</span>
+                <strong>{{score}}</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">SPEED</span>
+                <strong>{{speed}}</strong>
+              </div>
+            </section>
+
+            <section class="info-card">
+              <div class="card-head compact">
+                <div>
+                  <p class="card-label">Queue</p>
+                  <h2>次のブロック</h2>
+                </div>
+              </div>
+              <div class="preview-frame">
+                <table>
+                  <tr v-for="(b, i) in nextBlock" :key="i">
+                    <td v-for="(c, j) in b" :key="j" class="block mini" :class="c | blockClass"></td>
+                  </tr>
+                </table>
+              </div>
+            </section>
+
+            <section class="info-card">
+              <div class="card-head compact">
+                <div>
+                  <p class="card-label">Hold</p>
+                  <h2>ストック</h2>
+                </div>
+              </div>
+              <div class="preview-frame">
+                <table>
+                  <tr v-for="(b, i) in stockBlock" :key="i">
+                    <td v-for="(c, j) in b" :key="j" class="block mini" :class="c | blockClass"></td>
+                  </tr>
+                </table>
+              </div>
+            </section>
+
+            <section class="info-card controls-card">
+              <div class="card-head compact">
+                <div>
+                  <p class="card-label">Controls</p>
+                  <h2>操作方法</h2>
+                </div>
+              </div>
+              <ul class="control-list">
+                <li><span>←</span><span>左へ移動</span></li>
+                <li><span>→</span><span>右へ移動</span></li>
+                <li><span>↑</span><span>右回転</span></li>
+                <li><span>↓</span><span>高速落下</span></li>
+                <li><span>Space</span><span>一気に落とす</span></li>
+                <li><span>Shift</span><span>ストック</span></li>
+              </ul>
+            </section>
+          </aside>
+        </main>
       </div>
+
+      <transition name="description">
+        <div class="description-overlay" v-if="description">
+          <div class="description-panel">
+            <p class="eyebrow">How To Play</p>
+            <h2>遊び方</h2>
+            <p class="description-copy">
+              ブロックを横一列にそろえて消し、スコアを伸ばしていくシンプルなルールです。
+              スピードが上がるほど判断力と操作の正確さが試されます。
+            </p>
+
+            <div class="description-columns">
+              <section>
+                <h3>キー操作</h3>
+                <ul>
+                  <li>← : 左へ移動</li>
+                  <li>→ : 右へ移動</li>
+                  <li>↑ : 右回転</li>
+                  <li>↓ : 高速落下</li>
+                  <li>Space : 一気に落とす</li>
+                  <li>Shift : ストック</li>
+                </ul>
+              </section>
+              <section>
+                <h3>スコア</h3>
+                <ul>
+                  <li>1ライン : 10</li>
+                  <li>2ライン : 80</li>
+                  <li>3ライン : 270</li>
+                  <li>4ライン : 640</li>
+                </ul>
+              </section>
+            </div>
+
+            <button class="ghost-button close-button" @click="description=false">閉じる</button>
+          </div>
+        </div>
+      </transition>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/vue@2.5.17/dist/vue.js"></script>
     <script src="tetris.js"></script>
   </body>
